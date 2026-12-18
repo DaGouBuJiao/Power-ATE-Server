@@ -1,6 +1,6 @@
 # Power ATE Server
 
-[图纸 · macOS 版](macOS/) 可独立运行，支持离线查看原理图、PCB、CAD 图纸和三维模型。
+[Circuit Viewer for Mac · 图纸](https://github.com/DaGouBuJiao/Circuit-Viewer-for-Mac) 可独立运行，支持离线查看原理图、PCB、CAD 图纸和三维模型。
 
 **用浏览器控制电源测试台，从设定负载到导出报告。**  
 A local web workbench for automated power supply testing.
