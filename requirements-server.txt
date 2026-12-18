@@ -1,0 +1,3 @@
+# Headless runtime: no Qt or OpenCV desktop GUI libraries.
+-r requirements-common.txt
+opencv-python-headless>=4.5

@@ -16,23 +16,13 @@ A local web workbench for automated power supply testing.
 
 驱动源码包括 IT7324、Chroma 61602、IT8514B、IT8512BG 和 Siglent SDS 等设备。具体型号、固件和接口需要在目标台架核实。能效门限供研发比较，不能作为认证结论。
 
-## 下载源码
-
-源码共 448 个文件。请下载整个仓库，在仓库根目录执行以下命令合并分卷并校验 SHA-256。解压后进入包含 `serve.py` 的目录。
-
-```sh
-git clone https://github.com/DaGouBuJiao/Power-ATE-Server.git
-cd Power-ATE-Server
-cat source.[0-9][0-9][0-9] > Power-ATE-Server.tar.xz
-echo "011c4de9ebaee3e4d8f2aee2ac48151427fe880da94d4e2bec7fbc78442b3c71  Power-ATE-Server.tar.xz" | shasum -a 256 -c - && tar -xJf Power-ATE-Server.tar.xz
-cd Power-ATE-Server
-```
-
 ## 本地启动
 
 建议使用 Python 3.12、Node.js 22.12 以上及 npm。以下命令适用于 macOS 和 Linux。USB 仪器通信还需要系统安装 libusb。
 
 ```sh
+git clone https://github.com/DaGouBuJiao/Power-ATE-Server.git
+cd Power-ATE-Server
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-server.txt
@@ -55,12 +45,12 @@ python -m pytest -q tests
 
 ## 源码导航
 
-- 仪器驱动 `src/instruments/` 与 测试流程 `src/core/testing/`
-- 判定规则 `src/domain/` 与 报告生成 `src/report/`
-- HTTP 接口 `src/api/` 与 网页工作台 `frontend/src/`
+- [仪器驱动](src/instruments/) 与 [测试流程](src/core/testing/)
+- [判定规则](src/domain/) 与 [报告生成](src/report/)
+- [HTTP 接口](src/api/) 与 [网页工作台](frontend/src/)
 
 此仓库提供独立的电源测试服务端版本。不包含现场配置、测量记录、内部分发包、移动客户端、会议、AI 助手、物料库和专用设计工具。请勿在问题反馈中提交真实凭据、客户信息或未经处理的测试报告。
 
 ## 许可
 
-项目使用 [MIT License](LICENSE)。内置报告图表组件 Chart.js 3.9.1 保留原许可 `third_party/Chart.js-LICENSE.md`。其他依赖遵循各自的许可证。
+项目使用 [MIT License](LICENSE)。内置报告图表组件 Chart.js 3.9.1 保留[原许可](third_party/Chart.js-LICENSE.md)。其他依赖遵循各自的许可证。

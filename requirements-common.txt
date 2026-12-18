@@ -1,0 +1,21 @@
+# Shared runtime, Python >=3.10. Desktop and server camera packages are separate
+# because opencv-python and opencv-python-headless provide the same cv2 module.
+flask==3.0.3
+waitress>=3.0
+gunicorn>=23.0; sys_platform != 'win32'
+flask-sock>=0.7
+chinesecalendar>=1.10
+paho-mqtt>=2.0
+PyYAML>=6.0
+openpyxl>=3.1
+olefile==0.47
+python-docx>=1.1
+pyusb==1.2.1
+pyserial==3.5
+python-usbtmc==0.8
+av>=12.0
+psutil>=5.9
+Pillow>=10.0
+numpy>=1.24
+# Windows uses bundled libusb. Linux uses the OS libusb-1.0.so.0 package.
+libusb-package>=1.0; sys_platform == 'win32'

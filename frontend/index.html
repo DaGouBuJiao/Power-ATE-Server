@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN" class="mobile-view">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power ATE Server · 电源测试工作台</title>
+    <link rel="stylesheet" href="/assets/instrument-readings-ccece02f4ee0.css" />
+    <!-- 修复164: 保持产物 index.html > 500B (后端 _GZIP_MIN_SIZE 压缩门槛) —
+         小于门槛走"不压缩直接返回"分支时, send_file 流已被 gzip 预读耗尽且未回写,
+         浏览器收到 Content-Length>0 的空响应导致整页黑屏; 后端流回写修复落地前,
+         用注释垫高体积确保始终走压缩分支。 -->
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

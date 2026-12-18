@@ -1,0 +1,189 @@
+/* ============================================================
+ * 设计令牌系统 (Design Tokens)
+ * 冷灰(slate)底 + 青色(cyan)强调
+ * 深色主题为默认, 浅色主题通过 :root.light-theme 覆盖
+ * ============================================================ */
+
+:root {
+  /* ── 背景 ── */
+  --bg-primary: #0b1017;
+  --bg-secondary: #101720;
+  --bg-card: #151e28;
+  --bg-elevated: #1c2835;
+  --bg-input: #0e1620;
+
+  /* ── 文字 ── */
+  --text-primary: #edf2f7;
+  --text-secondary: #a9b6c5;
+  --text-muted: #8d9cae;
+
+  /* ── 边框 ── */
+  --border-default: rgba(186,205,226,0.16);
+  --border-subtle: rgba(186,205,226,0.09);
+  --border-primary: rgba(34,211,238,0.36);
+
+  /* ── 强调色 (青) ── */
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-strong: #06b6d4;
+  --accent-bg: rgba(34,211,238,0.10);
+  --accent-glow: rgba(34,211,238,0.25);
+
+  /* ── 语义色 ── */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #38bdf8;
+
+  /* ── 语义色加深档 (按钮渐变深端 / 高对比强调) ── */
+  --success-strong: #047857;
+  --warning-strong: #d97706;
+  --danger-strong: #b91c1c;
+  --info-strong: #0e7490;
+
+  /* ── 语义色半透明底 (徽章/状态底色, 随主题切换) ── */
+  --success-bg: rgba(52,211,153,0.15);
+  --warning-bg: rgba(245,158,11,0.15);
+  --danger-bg: rgba(248,113,113,0.15);
+  --info-bg: rgba(56,189,248,0.15);
+
+  /* ── 语义色光晕 (状态点/指示器) ── */
+  --success-glow: rgba(52,211,153,0.40);
+  --danger-glow: rgba(248,113,113,0.30);
+
+  /* ── Workbench surfaces and control contrast ── */
+  --surface-hover: rgba(255,255,255,0.045);
+  --surface-active: rgba(34,211,238,0.12);
+  --surface-inset: rgba(0,0,0,0.16);
+  --button-primary: #08778b;
+  --button-primary-hover: #087e91;
+  --button-success: #08774f;
+  --button-success-hover: #078457;
+  --button-danger: #b63240;
+  --button-danger-hover: #c53b4a;
+  --button-warning: #8b5600;
+  --button-foreground: #ffffff;
+  --focus-ring: #67e8f9;
+  --focus-gap: var(--bg-primary);
+  --selection-bg: rgba(34,211,238,0.26);
+  --shell-max-width: 1680px;
+  --shell-gutter: clamp(12px, 2vw, 28px);
+
+  /* ── 字体 ── */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', 'Menlo', var(--font-sans);
+
+  /* ── 间距 ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* ── 圆角 ── */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-card: 16px;
+  --radius-dialog: 20px;
+  --radius-full: 999px;
+  --control-height: 32px;
+  --control-height-sm: 28px;
+  --radius-control: 10px;
+
+  /* ── 阴影 ── */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.025);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.24);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.38);
+  --shadow-glow: 0 0 12px var(--accent-glow);
+
+  /* ── 动效 ── */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --ease-standard: cubic-bezier(0.4,0,0.2,1);
+
+  /* ── 兼容旧变量 (渐进迁移) ── */
+  --transition: all var(--dur-fast) var(--ease-standard);
+  --bg-panel: var(--bg-elevated);     /* 报告模式面板背景 */
+  --text-tertiary: var(--text-muted); /* 报告模式三级文字 */
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+ * 浅色主题
+ * ============================================================ */
+:root.light-theme {
+  /* ── 背景 ── */
+  --bg-primary: #eef2f6;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #e9eff5;
+  --bg-input: #f7f9fc;
+
+  /* ── 文字 ── */
+  --text-primary: #172536;
+  --text-secondary: #46596e;
+  --text-muted: #5b6d82;
+
+  /* ── 边框 ── */
+  --border-default: rgba(37,58,82,0.18);
+  --border-subtle: rgba(37,58,82,0.10);
+  --border-primary: rgba(0,108,130,0.38);
+
+  /* ── 强调色 (青, 加深保证白底对比度≥4.5) ── */
+  --accent: #006b80;
+  --accent-hover: #005366;
+  --accent-strong: #005b70;
+  --accent-bg: rgba(0,107,128,0.08);
+  --accent-glow: rgba(8,145,178,0.20);
+
+  /* ── 语义色 (加深保证白底可读) ── */
+  --success: #08754f;
+  --warning: #986006;
+  --danger: #c12c36;
+  --info: #076c9e;
+
+  /* ── 语义色加深档 ── */
+  --success-strong: #065f46;
+  --warning-strong: #b45309;
+  --danger-strong: #991b1b;
+  --info-strong: #0369a1;
+
+  /* ── 语义色半透明底 (浅色主题下加深保证可见) ── */
+  --success-bg: rgba(5,150,105,0.10);
+  --warning-bg: rgba(217,119,6,0.10);
+  --danger-bg: rgba(220,38,38,0.08);
+  --info-bg: rgba(2,132,199,0.08);
+
+  /* ── 语义色光晕 ── */
+  --success-glow: rgba(5,150,105,0.25);
+  --danger-glow: rgba(220,38,38,0.20);
+
+  /* ── 阴影 (浅灰冷调) ── */
+  --shadow-sm: 0 1px 3px rgba(31,41,51,0.08);
+  --shadow-md: 0 4px 14px rgba(31,41,51,0.10);
+  --shadow-lg: 0 8px 32px rgba(31,41,51,0.14);
+  --shadow-glow: 0 0 12px var(--accent-glow);
+
+  /* ── 兼容旧变量 (与暗色一致) ── */
+  --bg-panel: var(--bg-elevated);
+  --text-tertiary: var(--text-muted);
+
+  --surface-hover: rgba(20,45,73,0.045);
+  --surface-active: rgba(0,107,128,0.08);
+  --surface-inset: rgba(37,58,82,0.035);
+  --button-primary: #006b80;
+  --button-primary-hover: #005a70;
+  --button-success: #08754f;
+  --button-success-hover: #066140;
+  --button-danger: #b92837;
+  --button-danger-hover: #a61f2e;
+  --button-warning: #8b5600;
+  --focus-ring: #006b80;
+  --selection-bg: rgba(0,107,128,0.18);
+  color-scheme: light;
+}
