@@ -1,0 +1,169 @@
+/* Shared Altium property editor: desktop inspector / compact touch sheet. */
+.cad-editor[hidden],
+.cad-editor [hidden],
+.cad-editor-toolbar[hidden],
+.cad-editor-toolbar [hidden] { display: none !important; }
+
+.cad-editor {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  color: var(--text, #111114);
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.cad-editor-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.cad-editor > .cad-editor-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 4px;
+  border: 1px solid var(--line, #e5e5ea);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-card, 0 4px 16px #0000000d);
+}
+
+.cad-editor-button {
+  display: inline-flex;
+  min-width: 40px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text, #111114);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.cad-editor-button:disabled { opacity: .4; cursor: default; }
+.cad-editor-button:focus-visible,
+.cad-editor-input:focus-visible,
+.cad-editor-search:focus-visible { outline: 2px solid var(--blue, #0a67d8); outline-offset: 2px; }
+.cad-editor-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cad-editor-icon { width: 40px; padding: 9px; }
+.cad-editor-toggle[aria-pressed="true"] { background: var(--blue-soft, #ebf2ff); color: var(--blue, #0a67d8); }
+.cad-editor-history { display: flex; gap: 1px; }
+.cad-editor-save,
+.cad-editor-apply { background: var(--blue, #0a67d8); color: #fff; }
+.cad-editor-save { white-space: nowrap; }
+
+.cad-editor-panel {
+  position: absolute;
+  top: 64px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  width: 296px;
+  max-height: calc(100% - 76px);
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  padding: 15px;
+  border: 1px solid var(--line, #e5e5ea);
+  border-radius: var(--r-lg, 18px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-float, 0 12px 36px #11111429);
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  animation: cad-editor-inspector-in 170ms ease-out both;
+}
+
+.cad-editor-panel-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; }
+.cad-editor-panel-header > strong { font-size: 17px; font-weight: 650; }
+.cad-editor-modes { display: flex; padding: 3px; border-radius: 12px; background: var(--segmented, #e9e9ee); }
+.cad-editor-modes .cad-editor-button { min-width: 54px; min-height: 34px; padding: 5px 9px; border-radius: 9px; color: var(--text-2, #64646c); }
+.cad-editor-modes [aria-pressed="true"] { background: var(--surface, #fff); color: var(--text, #111114); box-shadow: 0 1px 4px #0000000e; }
+.cad-editor-picker-toggle { flex: 0 0 auto; justify-content: space-between; border-color: var(--line, #e5e5ea); background: var(--field, #f2f2f7); }
+.cad-editor-picker-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cad-editor-picker-toggle > svg { flex: 0 0 auto; width: 16px; }
+.cad-editor-picker { min-height: 0; }
+.cad-editor-search,
+.cad-editor-input { display: block; width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid var(--line-strong, #d7d7de); border-radius: 11px; background: var(--field, #f2f2f7); color: var(--text, #111114); font: inherit; line-height: 1.4; -webkit-appearance: none; appearance: none; }
+.cad-editor-search::placeholder { color: var(--text-2, #64646c); opacity: 1; }
+.cad-editor-records { max-height: 200px; overflow-y: auto; margin-top: 6px; overscroll-behavior: contain; }
+.cad-editor-record { display: flex; width: 100%; min-height: 42px; justify-content: space-between; gap: 8px; text-align: left; }
+.cad-editor-record-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cad-editor-record-type { flex: 0 0 auto; color: var(--text-2, #64646c); font-size: 12px; font-weight: 500; }
+.cad-editor-record[aria-selected="true"] { background: var(--blue-soft, #ebf2ff); color: var(--blue, #0a67d8); }
+.cad-editor-form { display: flex; flex: 0 0 auto; flex-direction: column; gap: 14px; margin: 0; }
+.cad-editor-fields { display: grid; gap: 13px; }
+.cad-editor-field { display: grid; gap: 6px; color: var(--text-2, #64646c); font-weight: 600; }
+.cad-editor-input { color: var(--text, #111114); font-weight: 500; }
+textarea.cad-editor-input { min-height: 84px; resize: vertical; }
+.cad-editor-input[readonly] { border-color: transparent; background: var(--surface-muted, #f7f7fa); color: var(--text-2, #64646c); }
+.cad-editor-empty { margin: 2px 0; color: var(--text-2, #64646c); font-size: 14px; }
+.cad-editor-error { flex: 0 0 auto; margin: 0; padding: 10px 11px; border-radius: 11px; background: var(--red-soft, #fdecea); color: var(--red, #be3128); overflow-wrap: anywhere; }
+.cad-editor-dialog-backdrop { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 20px; background: #080e1a66; pointer-events: auto; }
+.cad-editor-dialog { width: 100%; max-width: 360px; padding: 22px; border: 1px solid var(--line, #e5e5ea); border-radius: var(--r-xl, 22px); background: var(--surface, #fff); box-shadow: var(--shadow-float, 0 12px 36px #11111429); animation: cad-editor-dialog-in 170ms ease-out both; }
+.cad-editor-dialog h2 { margin: 0; color: var(--text, #111114); font-size: 19px; font-weight: 650; line-height: 1.4; }
+.cad-editor-dialog-name { margin: 8px 0 20px; color: var(--text-2, #64646c); overflow-wrap: anywhere; }
+.cad-editor-dialog-actions { display: grid; gap: 7px; }
+.cad-editor-dialog-actions .cad-editor-button { min-height: 44px; }
+.cad-editor-discard { background: var(--red-soft, #fdecea); color: var(--red, #be3128); }
+.cad-editor-cancel { background: var(--field, #f2f2f7); }
+
+@media (hover: hover) {
+  .cad-editor-button:not(:disabled):hover { background: var(--surface-muted, #f7f7fa); }
+  .cad-editor-save:not(:disabled):hover,
+  .cad-editor-apply:not(:disabled):hover { background: var(--blue-pressed, #0758ba); }
+  .cad-editor-record[aria-selected="true"]:hover,
+  .cad-editor-toggle[aria-pressed="true"]:hover { background: var(--blue-soft, #ebf2ff); }
+  .cad-editor-discard:not(:disabled):hover { background: var(--red-soft, #fdecea); }
+}
+
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1000px) {
+  .cad-editor-button { min-height: 44px; min-width: 44px; }
+  .cad-editor-icon { width: 44px; }
+  .cad-editor-toolbar { gap: 2px; }
+  .cad-editor-toggle { padding: 8px 10px; }
+  .cad-editor-toggle > svg { display: none; }
+  .cad-editor-panel { top: auto; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); left: max(10px, env(safe-area-inset-left)); width: auto; max-height: min(53dvh, 460px); padding: 14px; border-radius: 20px; animation-name: cad-editor-sheet-in; }
+  .cad-editor-modes .cad-editor-button { min-height: 40px; min-width: 58px; }
+  .cad-editor-search,
+  .cad-editor-input { min-height: 44px; font-size: 16px; }
+  .cad-editor-records { max-height: 160px; }
+  .cad-editor-dialog-backdrop { align-items: flex-end; padding: 12px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .cad-editor-dialog { max-width: 460px; animation-name: cad-editor-sheet-in; }
+}
+
+@keyframes cad-editor-inspector-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes cad-editor-sheet-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cad-editor-dialog-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .cad-editor *, .cad-editor-toolbar * { animation: none !important; transition: none !important; }
+}
+
+/* The editor is anchored to the viewer, including fullscreen and compact layouts. */
+.cad-editor-host { position: relative; isolation: isolate; }
+.cad-editor-host-toolbar { display: flex; flex: 0 0 auto; justify-content: flex-end; min-width: 0; }
+.cad-editor-host-toolbar[hidden] { display: none !important; }
+.cad-editor-toolbar { flex-wrap: wrap; max-width: 100%; }
+.cad-editor-host.cad-editor-active .cad-editor-panel { top: 106px; }
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1000px) {
+  .cad-editor-host.cad-editor-active .cad-editor-panel { top: auto; }
+  .cad-editor-host-toolbar { order: 1; }
+  .cad-editor-host > .cad-stage, .cad-editor-host > .cad-3d-stage { order: 2; }
+  .cad-editor-host .cad-viewer-bar { flex-wrap: wrap; }
+  .cad-editor-host .cad-doc-button { flex-basis: 100px; }
+}

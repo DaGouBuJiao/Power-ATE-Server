@@ -1,0 +1,196 @@
+/* Mac drawing surface and unified title bar. The original drawing colors stay intact. */
+#app #page-drawings:not(.mac-library-mode) .drawings-content{padding:0;min-width:0;min-height:0}
+#app #page-drawings :is(.cad-viewer,.document-viewer){--panel:clamp(256px,23vw,320px);--dock:0px;min-height:0;min-width:0;gap:0;animation:none}
+#app #page-drawings .cad-viewer:is(.cad-editor-active,:has(#cad-layers[open])){--dock:var(--panel)}
+#app #page-drawings .mac-bar:not(.document-fullscreen .document-toolbar){height:var(--bar-height);min-height:var(--bar-height);padding:0 16px;gap:10px;flex-wrap:nowrap;box-shadow:0 .5px 0 var(--line)}
+#app #page-drawings .cad-viewer-bar{order:-10}
+#app #page-drawings .mac-bar .mac-leading:not(:empty){padding-left:77px}
+.window-full #app #page-drawings .mac-bar .mac-leading:not(:empty){padding-left:0}
+#app #page-drawings .mac-bar :is(.cad-back,#document-back){width:34px;height:34px;min-height:0;min-width:34px;--ico:14px}
+#app #page-drawings .mac-bar :is(.cad-doc-button,.document-title){
+ display:flex;justify-content:flex-start;align-items:center;min-width:0;flex:0 1 auto;max-width:min(55%,610px);min-height:35px;padding:0 4px;gap:7px;text-align:left;border-radius:9px}
+#app #page-drawings .mac-bar .cad-doc-button .cad-doc-copy{gap:1px}
+#app #page-drawings .mac-bar .document-title{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+#app #page-drawings .mac-bar .document-title:hover{background:var(--hot)}
+#app #page-drawings .mac-bar :is(.cad-doc-copy,.document-title) strong{font-size:14px;line-height:1.32;color:var(--text);font-weight:620;letter-spacing:-.012em;width:100%;text-overflow:ellipsis}
+#app #page-drawings .mac-bar :is(.cad-doc-copy small,.document-title span){font-size:11px;line-height:1.3;font-weight:440;color:var(--text-2);margin:0;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+.mac-bar .cad-doc-chevron{--ico:10px;color:var(--text-2)}
+.mac-bar .mac-star{margin-left:-6px;margin-right:auto;--ico:16px;color:var(--text-2);width:28px;height:28px;flex:none}
+.mac-bar .mac-star[aria-pressed=true]{color:#f5a912}
+.mac-bar .mac-star[hidden] + .cad-mode-switch,.mac-bar .mac-star[hidden] + .mac-doc-zoom,
+.mac-bar:has(.mac-star[hidden]):has(.cad-mode-switch[hidden]) .cad-editor-host-toolbar,
+.mac-bar:has(.mac-star[hidden]):has(.mac-doc-zoom[hidden]) #document-fit{margin-left:auto}
+.mac-bar:has(.mac-star[hidden]):has(.cad-mode-switch[hidden]):has(.cad-editor-host-toolbar[hidden]) .cad-viewer-actions{margin-left:auto}
+.mac-bar :is(.cad-viewer-actions,.cad-editor-toolbar,.cad-mode-switch),.document-toolbar:not(.document-fullscreen *) #document-fullscreen,.document-toolbar #document-fit{
+ flex:none;border-radius:99px;height:34px;display:flex;align-items:center;gap:0;background:var(--pill);box-shadow:var(--float),inset 0 1px 0 var(--border-in)}
+.mac-bar .cad-mode-switch{gap:1px;padding:3px}
+.mac-bar .cad-mode-switch button{width:37px;height:28px;border-radius:99px;font-size:12px;font-weight:560}
+.mac-bar .cad-mode-switch button.selected{background:var(--segmented);box-shadow:none;color:var(--text)}
+.mac-bar .cad-viewer-actions{padding:0 2px}
+.mac-bar :is(.cad-viewer-actions .icon-button,.cad-back,.cad-editor-button,.cad-export-button){min-height:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:480}
+#app #page-drawings .mac-bar :is(.cad-viewer-actions .icon-button,#document-fit,#document-fullscreen,.mac-doc-zoom button){width:34px;height:34px;min-width:34px;padding:0;--ico:16px}
+#app .mac-bar .cad-viewer-actions .icon-button[aria-pressed=true],#app .mac-bar .cad-viewer-actions .cad-focus-active{background:var(--blue-soft);color:var(--blue)}
+.mac-bar .cad-editor-button{padding:0 11px;min-width:0;height:34px;white-space:nowrap;--ico:16px}
+.mac-bar .cad-editor-toolbar .cad-editor-toggle[aria-pressed=true]{background:var(--accent);color:#fff}
+.mac-bar .cad-editor-history .cad-editor-icon{padding:0;width:31px;--ico:15px}
+.mac-bar .cad-editor-save{height:28px;padding:0 12px;margin:0 3px 0 2px;color:#fff;background:var(--accent);font-size:12px}
+.mac-bar .cad-editor-save:not(:disabled):hover{background:var(--blue-pressed)!important}
+.mac-bar .cad-export-button{background:var(--blue-soft);color:var(--blue);padding:0 10px;white-space:nowrap;height:28px;font-size:12px}
+#app #page-drawings .cad-stage,#app #page-drawings .cad-3d-stage{min-width:0;min-height:0;border:0;border-radius:0;margin-right:var(--dock,0px);outline:none;box-shadow:none;isolation:isolate}
+#app #page-drawings :is(.cad-stage,.cad-3d-stage){flex:auto}
+#app #page-drawings .cad-3d-viewport{border-radius:0}
+#app #page-drawings .cad-hint{display:none}
+#app #page-drawings :is(.cad-zoom,.cad-pcb-orientation,.cad-3d-tools,.cad-details,.cad-focus-status,.cad-measure-panel,.cad-fullscreen-actions){
+ background:var(--glass);backdrop-filter:saturate(155%) blur(22px);box-shadow:var(--elevated);border:.7px solid var(--border-in);color:var(--text);border-radius:99px}
+#app #page-drawings :is(.cad-zoom,.cad-pcb-orientation,.cad-3d-tools){display:flex;flex-direction:row;bottom:16px;align-items:center;padding:2px;gap:0;height:37px;overflow:hidden}
+#app #page-drawings :is(.cad-pcb-orientation,.cad-3d-tools){left:16px}
+#app #page-drawings .cad-zoom{right:16px}
+#app #page-drawings :is(.cad-zoom,.cad-pcb-orientation,.cad-3d-tools,.cad-fullscreen-actions) button{display:flex;align-items:center;justify-content:center;flex:none;height:31px;min-height:0;border-radius:99px;border:0;min-width:32px;width:33px;padding:0;--ico:16px;color:var(--text);font-weight:500}
+#app #page-drawings .cad-3d-tools button{width:auto;padding:0 11px;font-size:12px}
+#app #page-drawings .cad-3d-tools button:has(i),#app #page-drawings #cad-3d-component-models{padding:0;width:35px}
+#app #page-drawings #cad-3d-component-models svg{width:18px;height:18px}
+#app #page-drawings :is(.cad-zoom,.cad-pcb-orientation,.cad-3d-tools,.cad-fullscreen-actions) button:not(:disabled):hover{background:var(--hot)}
+#app #page-drawings .cad-pcb-orientation button[aria-pressed=true],#app #page-drawings .cad-3d-tools #cad-3d-component-models[aria-pressed=false]{background:var(--blue-soft);color:var(--blue)}
+#app #page-drawings .cad-details{left:14px;bottom:65px;width:min(298px,calc(100% - 28px));border-radius:14px;padding:8px 8px 8px 14px}
+#app .cad-details .icon-button,.mac-inspector [data-close-dialog]{min-height:0;width:26px;height:26px;min-width:26px;padding:0;border-radius:50%;background:var(--hot);color:var(--text-2);--ico:10px}
+#app #page-drawings .cad-measure-panel{border-radius:15px;padding:6px 9px 6px 12px;font-size:12.5px;gap:6px;font-weight:500}
+#app #page-drawings .cad-measure-panel button{background:var(--hot);color:var(--blue);padding:5px 9px}
+#app #page-drawings .cad-focus-status{color:var(--blue);font-size:12px}
+#app .cad-note{padding:4px 14px;white-space:nowrap;max-width:calc(100% - var(--dock));color:var(--text-2)}
+#app .cad-export-status,#app .web-dxf-download{font-size:12px;padding:5px 12px}
+#app .cad-stage-note{max-width:calc(100% - 24px);overflow-wrap:anywhere}
+#app .cad-error :is(.secondary-button,.quiet-button){color:inherit;background:var(--hot);border:1px solid #aaa7;padding:6px 15px;min-height:32px;border-radius:18px;font-size:13px}
+/* Layer list and component editing share one dock. Keep the board fully interactive. */
+#app #page-drawings .cad-editor-host.cad-editor-active .cad-editor-panel,#app #page-drawings #cad-layers[open]{
+ position:absolute;display:flex;flex-direction:column;inset:var(--bar-height) 0 0 auto;z-index:9;max-height:none;height:auto;width:var(--panel);max-width:none;min-width:0;margin:0;
+ gap:0;padding:13px 12px 12px;background:var(--surface-muted);border:0;border-left:1px solid var(--line);box-shadow:none;border-radius:0;color:var(--text);overflow:hidden;animation:none;outline:0}
+#app .mac-inspector .sheet-grip{display:none}
+#app .cad-sheet-heading{display:flex;align-items:center;padding:0 2px 10px}
+#app .cad-sheet-heading h2,#app .cad-editor-panel-header>strong{font-size:15px;letter-spacing:0;font-weight:620}
+#app .cad-layer-tools{padding:0 2px 3px;align-items:center}
+#app .cad-layer-tools strong{font-size:12.5px;font-weight:550}
+#app .cad-layer-tools .quiet-button{min-height:24px;padding:1px 5px;font-size:12px;color:var(--blue)}
+#app .cad-layer-status{margin:0 2px 10px;font-size:11.5px;color:var(--text-2);overflow-wrap:anywhere}
+#app .cad-layer-list{flex:1;max-height:none;min-height:0;padding:2px}
+#app .cad-layer-row{min-height:34px;padding:1px 0;gap:4px;border:0}
+#app .cad-layer-row input{accent-color:var(--accent);width:15px;height:15px}
+#app .cad-layer-focus{min-height:31px;gap:7px;padding:0 7px;border-radius:8px}
+#app .cad-layer-focus:hover{background:var(--hot)}
+#app .cad-layer-row.focused .cad-layer-focus{background:var(--blue-soft)}
+#app .cad-layer-name{font-size:12.5px;font-weight:480}
+#app .cad-layer-swatch{width:10px;height:10px;border-color:#8885}
+#app .cad-layer-focus-badge{visibility:hidden;background:none;border:none;color:var(--blue);font-size:11px;font-weight:500;padding:0}
+#app .cad-layer-focus:hover .cad-layer-focus-badge,#app .cad-layer-row.focused .cad-layer-focus-badge{visibility:visible}
+#app #page-drawings .cad-editor-host.cad-editor-active .cad-editor-panel{gap:10px;overflow:auto;font-size:13px}
+#app .cad-editor{z-index:11}
+#app .cad-editor:has(.cad-editor-dialog-backdrop:not([hidden])){z-index:20}
+#app .cad-editor-panel button{min-height:30px;height:auto;border-radius:9px;font-size:12.5px;padding:6px 9px;font-weight:500}
+#app .cad-editor-modes{padding:2px;border-radius:10px}
+#app .cad-editor-modes button{min-height:25px;min-width:45px;padding:3px 10px}
+#app .cad-editor-picker{flex:none}
+#app .cad-editor-records{max-height:clamp(90px,24vh,270px)}
+#app .cad-editor-record{padding:5px 7px}
+#app .cad-editor-record:not([aria-selected=true]):hover{background:var(--hot)}
+#app .cad-editor-fields{gap:9px}
+#app .cad-editor-field{font-weight:450;gap:4px}
+#app :is(.cad-editor-input,.cad-editor-search){min-height:29px;font-size:13px;padding:6px 9px;border-radius:8px;background:var(--surface);font-weight:400}
+#app .cad-editor-field textarea{min-height:65px}
+#app .cad-editor-dialog{max-width:330px;border-radius:20px;box-shadow:var(--elevated)}
+#app .cad-editor-dialog h2{font-size:16px}
+#app .cad-editor-dialog .cad-editor-button{min-height:32px;font-size:13px;padding:7px 12px;border-radius:99px;font-weight:530}
+#app .cad-editor-dialog-actions{display:flex;flex-direction:column}
+#app .cad-editor-save:not(.mac-bar *),#app .cad-editor-apply{background:var(--accent)}
+/* Find floats over the canvas, without changing the camera. */
+#app #page-drawings .cad-search,#app #page-drawings .cad-search-results{
+ position:absolute;right:14px;left:auto;top:calc(var(--bar-height) + 10px);background:var(--glass);backdrop-filter:blur(32px) saturate(150%);border-radius:17px;box-shadow:var(--elevated);z-index:17;width:min(356px,calc(100% - 28px));gap:5px}
+#app #page-drawings .cad-search{padding:7px}
+#app #page-drawings .cad-search .quiet-button{font-size:12px;min-height:30px;padding:0 9px}
+#app .cad-search-field{height:30px;gap:6px;border-radius:10px;background:var(--field);padding:0 8px}
+#app .cad-search-field:focus-within{box-shadow:0 0 0 2.5px color-mix(in srgb,var(--accent) 45%,transparent)}
+#app .cad-search-field input{font-size:13px}
+#app #page-drawings .cad-search-results{top:calc(var(--bar-height) + 61px);max-height:min(360px,50vh);padding:5px;border:none}
+#app .cad-search-results button{min-height:32px;gap:14px;padding:6px 10px;border-radius:9px;border-bottom:0}
+#app .cad-search-results strong{font-size:13px;flex-shrink:0}
+#app .cad-search-results button:hover{background:var(--hot)}
+#app .cad-search-results button.mac-match{background:var(--accent)}
+#app .cad-search-results button.mac-match *{color:#fff}
+/* Documents */
+#app #page-drawings .document-viewer:not(.document-fullscreen) .document-surface{border-radius:0;border:0;box-shadow:none;outline:0;background:#e4e5e8}
+.dark-theme #app #page-drawings .document-surface{background:#181819}
+#app .document-status{background:var(--glass);box-shadow:var(--elevated)}
+#app .document-viewer:not(.document-fullscreen) .document-archive{padding:0 14px 14px}
+#app .document-entries{border:0;border-radius:0}
+#app .document-entry{min-height:45px;gap:9px;padding:6px 11px;border-radius:9px;border:none}
+#app .document-entry:nth-child(even){background:var(--surface-muted)}
+#app .document-entry:hover{background:var(--blue-soft)}
+#app .document-entry-kind{width:32px;height:32px;font-size:10px;border-radius:8px}
+#app .document-entry-copy{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#app .document-entry-copy strong{font-size:13px;font-weight:480}
+#app .document-entry-size{flex:none}
+#app .document-viewer:not(.document-fullscreen) .document-breadcrumbs{margin:7px 15px}
+#app .document-crumb{font-size:12px}
+#app .document-bottom-controls{min-height:36px;gap:6px;background:var(--surface)}
+#app .document-bottom-controls button{min-width:27px;width:27px;height:27px;--ico:12px;border-radius:99px}
+#app .document-page-input{height:24px;width:40px;border-radius:6px;font-size:13px;background:var(--field)}
+#app .document-page-count{min-width:25px;font-size:13px}
+#app .document-sheet-tabs{padding:4px 12px;min-height:36px}
+#app .document-sheet-tab{font-size:12px;padding:4px 14px;border-radius:99px;font-weight:550}
+#app .document-sheet-tab:hover{background:var(--hot)}
+#app .document-viewer.document-fullscreen .mac-leading,#app .document-fullscreen .mac-star,#app .document-fullscreen .mac-doc-zoom{display:none}
+#app .document-fullscreen .document-toolbar{background:var(--glass);padding:3px 6px;border-radius:22px;height:auto;min-height:38px;gap:5px;backdrop-filter:blur(18px);width:auto}
+#app .document-fullscreen .document-toolbar .document-title{display:none}
+#app .document-fullscreen .document-toolbar button{width:32px;height:32px;min-width:32px}
+#app .document-fullscreen .document-toolbar #document-fullscreen-exit{position:static}
+#app.cad-fullscreen #page-drawings .cad-viewer{--bar-height:0px}
+#app.cad-fullscreen #page-drawings .cad-fullscreen-actions{top:12px;right:calc(12px + var(--fullscreen-dock,0px));padding:3px;gap:1px;z-index:14}
+#app.cad-fullscreen #page-drawings .cad-fullscreen-actions .cad-export-button{width:auto;padding:0 10px}
+#app.cad-fullscreen #page-drawings:has(#cad-layers[open]){--fullscreen-dock:clamp(256px,23vw,320px)}
+#app.cad-fullscreen #page-drawings .cad-search{top:64px}
+#app.cad-fullscreen #page-drawings .cad-search-results{top:115px}
+#app.cad-fullscreen #page-drawings .cad-viewer:has(.cad-editor-panel:not([hidden])) .cad-viewer-bar{display:flex;position:absolute;top:12px;left:10px;height:35px;padding:0;z-index:15;background:none;box-shadow:none;width:auto;min-height:0}
+#app.cad-fullscreen #page-drawings .cad-viewer .cad-viewer-bar>:not(.cad-editor-host-toolbar){display:none}
+.compact #app #page-drawings .mac-bar:not(.document-fullscreen .document-toolbar){gap:6px;padding:0 10px}
+.compact #app #page-drawings .mac-bar :is(.cad-doc-button,.document-title){padding:0 2px}
+.compact #app .mac-titlebar .cad-editor-toggle span{display:none}
+.compact #app .mac-titlebar .cad-editor-toggle{padding:0;width:34px}
+.compact #app .mac-titlebar .mac-star{display:none}
+.compact #app #page-drawings .mac-bar :is(.cad-doc-button,.document-title){margin-right:auto}
+.compact #app .cad-editor-active .cad-mode-switch{display:none}
+.compact #app .cad-editor-active .cad-viewer-actions [data-cad-action=layers]{display:none}
+.compact #app #page-drawings .cad-viewer{--panel:242px}
+.narrow #app #page-drawings .cad-viewer{--panel:222px}
+.narrow #app #page-drawings .cad-viewer:is(.cad-editor-active,:has(#cad-layers[open])) .cad-zoom{bottom:58px;right:9px}
+.narrow #app #page-drawings .cad-viewer:is(.cad-editor-active,:has(#cad-layers[open])) .cad-pcb-orientation{right:9px;left:auto;bottom:12px}
+.narrow #app #page-drawings .cad-viewer:is(.cad-editor-active,:has(#cad-layers[open])) .cad-details{bottom:105px}
+.narrow #app #page-drawings .mac-bar .cad-doc-copy strong,.narrow #app #page-drawings .mac-bar .document-title strong{font-size:13px}
+.narrow #app #page-drawings .mac-bar :is(.cad-doc-copy small,.document-title span){font-size:10.5px}
+.narrow #app .cad-viewer-actions .icon-button{min-width:29px;width:29px}
+.dark-theme #app #page-drawings .document-surface{background:#151516}
+.dark-theme #app #cad-3d-stage{background:#292b31}
+#app #page-drawings :is(.cad-editor-button.cad-editor-save,.cad-editor-toggle[aria-pressed=true],.cad-editor-apply),#app #page-drawings .cad-search-results .mac-match *{color:var(--on-accent,#fff)}
+#app #page-drawings .cad-3d-tools button[data-cad-action^=view-][aria-pressed=true]{background:var(--hot);font-weight:600}
+#app #page-drawings .document-fullscreen .mac-bar .document-title{display:none}
+#app #page-drawings .document-fullscreen .mac-bar.document-toolbar{width:auto;max-width:max-content;gap:1px;min-height:36px;top:12px;right:12px;bottom:auto;border-radius:99px;padding:3px;box-shadow:var(--elevated);-webkit-app-region:no-drag}
+#app.cad-fullscreen #page-drawings .document-fullscreen .mac-bar :is(#document-back,#document-fit,#document-fullscreen-exit){width:32px;height:32px;min-width:32px;--ico:16px;background:transparent;box-shadow:none}
+#app.cad-fullscreen #page-drawings .document-fullscreen .mac-bar :is(#document-back,#document-fit,#document-fullscreen-exit):hover{background:var(--hot)}
+#app .document-fullscreen .document-bottom-controls{border-radius:99px;background:var(--glass);padding:4px 7px;box-shadow:var(--elevated)}
+#app .document-fullscreen .document-sheet-tabs{max-width:calc(100% - 24px)}
+#app.cad-fullscreen :is(.cad-zoom,.cad-pcb-orientation,.cad-3d-tools,#cad-fullscreen-actions,.document-fullscreen .document-toolbar,.document-bottom-controls,.document-sheet-tabs){transition:opacity .18s ease}
+.quiet-view #app.cad-fullscreen :is(.cad-zoom,.cad-pcb-orientation,.cad-3d-tools,#cad-fullscreen-actions,.document-fullscreen .document-toolbar,.document-bottom-controls,.document-sheet-tabs):not(:focus-within){opacity:0;pointer-events:none}
+#app.cad-fullscreen .document-fullscreen .document-kind-archive .document-toolbar{opacity:1;pointer-events:auto}
+#app #page-drawings .cad-editor-dialog-backdrop{z-index:30;backdrop-filter:blur(3px);background:#08111d42}
+#app #page-drawings .cad-editor-dialog h2{font-size:16px;text-align:center}
+#app #page-drawings .cad-editor-dialog-name{text-align:center;font-size:12.5px;margin:7px 0 18px}
+#app #page-drawings .cad-editor-dialog button{height:32px;min-height:32px}
+#app .document-waveform-frame{min-height:0;border-radius:0}
+
+#app .mac-directory-search{margin-left:auto;flex:0 1 220px;min-width:110px;-webkit-app-region:no-drag}
+#app .mac-directory-search button{padding:0;width:16px;height:16px;color:var(--text-3);background:none;box-shadow:none;min-width:16px}
+#app .mac-directory-search input{min-width:0;min-height:0;height:auto}
+#app .document-entries .document-entry[hidden],#app .mac-directory-search[hidden]{display:none}
+#app .document-entries .document-entry.mac-current{background:var(--blue-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+#app .document-entries .document-entry-kind{min-width:32px;width:auto;max-width:70px;padding:0 4px}
+#app .mac-directory-empty{padding:60px 12px;color:var(--text-2);font-size:14px}
+#app .document-fullscreen .mac-directory-search{width:190px}
+#app .document-toolbar:has(.mac-directory-search:not([hidden])) #document-fullscreen{margin-left:0}
+

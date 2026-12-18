@@ -1,0 +1,99 @@
+.app-shell {
+  height: var(--viewer-height, 100dvh);
+}
+
+.viewer-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(8px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+}
+
+.viewer-header h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.viewer-header select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+#page-drawings:has(#cad-viewer:not([hidden]), #document-viewer:not([hidden])) .viewer-header {
+  display: none;
+}
+
+#page-drawings .drawings-content {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+#app.cad-fullscreen #page-drawings .drawings-content {
+  padding-bottom: 0;
+}
+
+:root.dark-theme {
+  color-scheme: dark;
+  --bg: #10151e;
+  --surface: #192330;
+  --surface-muted: #141d29;
+  --field: #121b26;
+  --segmented: #273445;
+  --text: #edf2f7;
+  --text-2: #b5c3d1;
+  --text-3: #a0aebe;
+  --line: #344254;
+  --line-strong: #4a5b70;
+  --blue: #83bdff;
+  --blue-pressed: #185d9e;
+  --blue-soft: #203950;
+  --blue-line: #376189;
+  --green: #72daa5;
+  --green-soft: #193c31;
+  --amber: #f8ce7e;
+  --amber-soft: #412f17;
+  --red: #ffa39c;
+  --red-soft: #492725;
+  --violet: #c9b6ff;
+  --violet-soft: #362c52;
+  --teal: #7bdfd3;
+  --teal-soft: #183c3a;
+  --shadow-card: 0 8px 22px #0003;
+  --shadow-float: 0 12px 36px #0007;
+}
+
+.dark-theme :is(.cad-empty, .cad-doc-row, .cad-library-row, .cad-search-field, .document-entry, .document-bottom-controls, .sheet) {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dark-theme :is(.cad-3d-tools, .cad-fullscreen-actions, .cad-details, .cad-zoom, .cad-hint, .document-fullscreen-exit) {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dark-theme .primary-button {
+  background: #2467aa;
+  color: #fff;
+}
+
+/* Leave the bottom edge free for rotation and fit controls. */
+#page-drawings .cad-stage:has(.cad-pcb-orientation:not([hidden])) .cad-hint {
+  bottom: 64px;
+}
+
+/* Component details use the same corner as the orientation controls. */
+#page-drawings .cad-stage:has(.cad-details:not([hidden])) .cad-pcb-orientation,
+#page-drawings .cad-stage:has(.cad-details:not([hidden])) .cad-hint,
+html.keyboard-open #page-drawings .cad-hint {
+  display: none;
+}

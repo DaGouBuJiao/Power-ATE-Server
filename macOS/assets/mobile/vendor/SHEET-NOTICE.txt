@@ -1,0 +1,16 @@
+PowerTest offline spreadsheet viewer dependencies
+
+SheetJS Community Edition 0.20.3, unmodified full standalone browser build.
+Copyright (C) 2013-present SheetJS, as retained in the unmodified bundle. Distributed under Apache License 2.0.
+Complete license: SHEETJS-LICENSE.txt. The original copyright/license header remains in the bundled script.
+Authoritative package: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
+Official installation documentation: https://docs.sheetjs.com/docs/getting-started/installation/standalone/
+Package SHA256:8dc73fc3b00203e72d176e85b50938627c7b086e607c682e8d3c22c02bb99fe8
+Bundle SHA256:cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41
+
+PowerTest's own adapter reads saved cell values and safe layout data only.
+No formula evaluation, VBA execution, external resource fetch or remote workbook conversion.
+The SheetJS package includes read/write functionality; this viewer exposes reading only.
+OOXML font/fill/alignment/border and embedded PNG/JPEG anchor extraction are PowerTest adapter code.
+Charts, arbitrary Office drawing shapes, OLE controls, EMF/WMF and full Excel rendering are not supported.
+No customer document, media or macro is included in the application or source assets.

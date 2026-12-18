@@ -1,0 +1,4 @@
+/app/web/
+/app/drawings.node
+/*.iconset/
+!/assets/mobile/vendor/drawing-source.zip

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F2F2F7">
+  <title>PowerTest</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="energy-test.css">
+  <link rel="stylesheet" href="cad-ui.css">
+  <link rel="stylesheet" href="document-ui.css">
+  <link rel="stylesheet" href="cad-editor-ui.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="desktop-rail" aria-label="主导航"></aside>
+    <div class="app-workspace">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3.6l2.7-6.4 4.4 12.8 2.7-6.4H21"/></svg></span>
+          <span class="brand-name">PowerTest</span>
+        </div>
+        <div class="header-actions">
+          <span id="connection" class="connection" title="台架连接状态"><i></i><span>连接中</span></span>
+        </div>
+      </header>
+
+      <main id="content">
+        <section id="page-bench" class="page active" data-panel="monitor" aria-label="台架">
+          <div id="bench-home" class="bench-home">
+            <div class="bench-home-heading">
+              <div>
+                <h1>台架</h1>
+                <p class="page-subtitle">选择项目，开始一轮测量。</p>
+              </div>
+            </div>
+            <div class="test-card-grid" aria-label="选择测试项目">
+              <button class="test-card" data-test="efficiency">
+                <span class="test-card-icon" data-icon="bolt" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>效率测试</strong>
+                <span class="test-card-description">效率与损耗</span>
+                <span class="test-card-state"></span>
+              </button>
+              <button class="test-card" data-test="energy_efficiency">
+                <span class="test-card-icon" data-icon="bolt" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>七级能效测试</strong>
+                <span class="test-card-description">标准与测试计划</span>
+                <span class="test-card-state"></span>
+              </button>
+<button class="test-card" data-test="short_power"><span class="test-card-icon" data-icon="bolt" aria-hidden="true"></span><strong>输出短路测试</strong><span class="test-card-description">60秒输入功率与恢复</span><span class="test-card-state"></span></button>
+<button class="test-card" data-test="brown"><span class="test-card-icon" data-icon="bolt" aria-hidden="true"></span><strong>Brown-in/out测试</strong><span class="test-card-description">输入欠压扫描</span><span class="test-card-state"></span></button>
+              <button class="test-card" data-test="ripple">
+                <span class="test-card-icon" data-icon="wave" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>纹波测试</strong>
+                <span class="test-card-description">输出纹波与噪声</span>
+                <span class="test-card-state"></span>
+              </button>
+              <button class="test-card" data-test="dynamic">
+                <span class="test-card-icon" data-icon="chart" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>动态测试</strong>
+                <span class="test-card-description">负载瞬态响应</span>
+                <span class="test-card-state"></span>
+              </button>
+              <button class="test-card" data-test="ocp">
+                <span class="test-card-icon" data-icon="shield" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>过流测试</strong>
+                <span class="test-card-description">过流保护点</span>
+                <span class="test-card-state"></span>
+              </button>
+              <button class="test-card" data-test="aging">
+                <span class="test-card-icon" data-icon="temperature" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>老化测试</strong>
+                <span class="test-card-description">长时间满载老化</span>
+                <span class="test-card-state"></span>
+              </button>
+              <button class="test-card" data-test="freecombo">
+                <span class="test-card-icon" data-icon="flow" aria-hidden="true"></span>
+                <span class="test-card-arrow" data-icon="chevron" aria-hidden="true"></span>
+                <strong>自由组合</strong>
+                <span class="test-card-description">多步骤自定义流程</span>
+                <span class="test-card-state"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="bench-detail" class="bench-detail" hidden>
+            <div class="bench-detail-bar">
+              <div class="bench-detail-heading">
+                <button id="bench-home-back" class="icon-button" aria-label="返回测试项目"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+                <h1 id="bench-test-title">效率测试</h1>
+              </div>
+              <div class="segments bench-segments" role="tablist" aria-label="测试面板">
+                <button class="selected" data-panel="monitor" role="tab" aria-selected="true">测量</button>
+                <button data-panel="configure" role="tab" aria-selected="false">配置</button>
+                <button data-panel="results" role="tab" aria-selected="false">记录<span id="record-badge" class="count-badge"></span></button>
+              </div>
+            </div>
+
+            <div id="task-strip" class="task-strip" role="status"><span id="task-label">台架就绪</span></div>
+            <div id="task-progress" class="task-progress" hidden><span></span></div>
+            <p id="bench-local-message" class="hint" role="status" hidden></p>
+            <div id="energy-checkpoint" hidden></div>
+
+            <div id="bench-monitor" class="bench-panel active">
+              <section class="readout" aria-label="实时测量">
+                <div class="readout-caption"><span id="readout-source">实时测量</span><span id="readout-time">—</span></div>
+                <div class="measure-grid">
+                  <div class="meter voltage">
+                    <span class="meter-label">输出电压</span>
+                    <div class="meter-reading"><strong id="value-vout">—</strong><span>V</span></div>
+                  </div>
+                  <div class="meter current">
+                    <span class="meter-label">输出电流</span>
+                    <div class="meter-reading"><strong id="value-iout">—</strong><span>A</span></div>
+                  </div>
+                  <div class="meter power">
+                    <span class="meter-label">输出功率</span>
+                    <div class="meter-reading"><strong id="value-pout">—</strong><span>W</span></div>
+                  </div>
+                </div>
+                <div class="aux-readouts">
+                  <div><span>输入功率</span><strong id="value-pin">—</strong><small>W</small></div>
+                  <div><span>效率</span><strong id="value-eff">—</strong><small>%</small></div>
+                </div>
+              </section>
+
+              <section id="aging-snapshot" class="aging-snapshot" aria-label="老化状态快照" hidden>
+                <div class="aging-head">
+                  <div class="aging-title">
+                    <span>老化状态</span>
+                    <strong id="aging-stage">老化监测</strong>
+                  </div>
+                  <span id="aging-source" class="aging-source"></span>
+                </div>
+                <div class="aging-meta"><span id="aging-point">测点 —</span></div>
+                <div id="aging-actuals" class="aging-actuals" hidden>
+                  <div class="aging-actual">
+                    <span>输出电压</span>
+                    <div class="aging-actual-value"><strong id="aging-vout">—</strong><small>V</small></div>
+                  </div>
+                  <div class="aging-actual">
+                    <span>输出电流</span>
+                    <div class="aging-actual-value"><strong id="aging-iout">—</strong><small>A</small></div>
+                  </div>
+                </div>
+                <div id="aging-temps" class="aging-temps"></div>
+                <p id="aging-quality" class="aging-quality" hidden></p>
+              </section>
+            </div>
+
+            <div id="bench-configure" class="bench-panel">
+              <div id="output-inline" class="output-inline"></div>
+              <section id="independent-test-configuration" class="config-section" hidden></section>
+
+              <section id="regular-configuration" class="config-section" aria-labelledby="config-conditions-title">
+                <h2 id="config-conditions-title" class="section-title">测试条件</h2>
+                <div class="configuration-rows">
+                  <button data-action="bench.ac" class="config-row">
+                    <span class="row-symbol">AC</span>
+                    <span class="config-row-copy"><strong>输入工况</strong><span id="summary-ac">设置交流电压与频率</span></span>
+                    <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+                  </button>
+                  <button data-action="bench.options" class="config-row">
+                    <span class="row-symbol"><span data-icon="settings" aria-hidden="true"></span></span>
+                    <span class="config-row-copy"><strong>测试选项</strong><span id="summary-options">老化与测量设置</span></span>
+                    <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </section>
+
+              <div id="combo-configuration" hidden>
+                <section class="config-section" aria-labelledby="combo-project-title">
+                  <h2 id="combo-project-title" class="section-title">项目</h2>
+                  <div class="configuration-rows">
+                    <button data-action="bench.project" class="config-row">
+                      <span class="row-symbol"><span data-icon="archive" aria-hidden="true"></span></span>
+                      <span class="config-row-copy"><strong>项目库</strong><span id="combo-project-summary">选择已保存的测试项目</span></span>
+                      <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+                <section class="config-section" aria-labelledby="combo-step-summary">
+                  <div class="section-header">
+                    <h2 id="combo-step-summary">测试步骤</h2>
+                    <button data-action="bench.recipe" class="quiet-button">编辑步骤</button>
+                  </div>
+                  <div id="combo-step-list" class="combo-step-list"></div>
+                  <div class="record-actions combo-actions">
+                    <button data-action="bench.addCase" class="secondary-button"><span data-icon="plus" aria-hidden="true"></span>添加测试用例</button>
+                    <button data-action="bench.saveProject" class="secondary-button"><span data-icon="archive" aria-hidden="true"></span>保存项目</button>
+                  </div>
+                </section>
+              </div>
+
+              <div class="secondary-actions">
+                <button class="quiet-button complete-workspace" data-platform-test="configure">完整配置<span data-icon="chevron" aria-hidden="true"></span></button>
+                <button id="recipe-action" class="quiet-button" data-action="bench.recipe"><span data-icon="flow" aria-hidden="true"></span>测试配方</button>
+              </div>
+            </div>
+
+            <div id="bench-results" class="bench-panel">
+              <section id="energy-result" hidden></section>
+              <div class="panel-heading">
+                <h1>测试记录<span id="records-total"></span></h1>
+                <button data-action="bench.backup" class="quiet-button"><span data-icon="archive" aria-hidden="true"></span>历史备份</button>
+              </div>
+              <div id="record-list" class="record-list"></div>
+              <div id="record-empty" class="empty-state">
+                <span data-icon="records" aria-hidden="true"></span>
+                <h2>还没有测试记录</h2>
+                <p>完成测试后，数据会显示在这里。</p>
+              </div>
+              <div class="record-actions">
+                <button data-action="bench.export" class="secondary-button"><span data-icon="download" aria-hidden="true"></span>导出 XLSX</button>
+                <button data-action="assistant.report" class="secondary-button"><span data-icon="report" aria-hidden="true"></span>整机报告</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-assistant" class="page assistant-page chat-page" aria-label="AI 调测助手">
+          <div class="page-toolbar chat-header">
+            <div class="chat-header-left">
+              <button class="icon-button" data-assistant-history aria-label="打开会话侧栏"><span data-icon="menu" aria-hidden="true"></span></button>
+              <h1><button type="button" class="chat-title-button" data-action="assistant.settings" aria-label="模型与服务设置"><span id="model-name">调测助手</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></h1>
+            </div>
+            <div class="chat-header-right">
+              <button class="icon-button" data-action="assistant.new" aria-label="新建会话"><span data-icon="edit" aria-hidden="true"></span></button>
+              <button class="icon-button" data-action="assistant.more" aria-label="助手更多操作"><span data-icon="more" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div id="assistant-status" class="chat-status inline-state" role="status"></div>
+          <div id="assistant-progress-cards" class="assistant-progress-cards"></div>
+          <div id="assistant-scroll" class="assistant-scroll">
+            <div id="assistant-welcome" class="assistant-welcome chat-welcome">
+              <span class="assistant-emblem chat-welcome-mark" aria-hidden="true"><span data-icon="spark"></span></span>
+              <h2>今天要调测什么？</h2>
+              <div class="prompt-options chat-suggestions">
+                <button data-prompt="查看台架连接状态，简洁列出异常与下一步。"><span data-icon="devices" aria-hidden="true"></span><span>检查台架</span></button>
+                <button data-prompt="分析最近的测试记录，先给简洁结论，再列异常和建议。"><span data-icon="chart" aria-hidden="true"></span><span>分析测试结果</span></button>
+                <button data-action="assistant.report"><span data-icon="report" aria-hidden="true"></span><span>生成整机报告</span></button>
+              </div>
+            </div>
+            <div id="assistant-messages" class="assistant-messages chat-thread" aria-live="polite"></div>
+            <div id="assistant-activity" class="assistant-activity"></div>
+            <div id="assistant-error" class="inline-error" hidden></div>
+          </div>
+          <div id="assistant-tools" class="assistant-tools" hidden></div>
+          <form id="composer" class="composer chat-composer">
+            <div class="chat-composer-shell">
+              <textarea id="assistant-input" placeholder="发送消息…" aria-label="给调测助手发送消息" rows="1"></textarea>
+              <div class="composer-footer chat-composer-tools">
+                <button type="button" class="icon-button chat-context-button" data-action="assistant.report" aria-label="选择测试项目生成整机报告"><span data-icon="plus" aria-hidden="true"></span></button>
+                <span class="chat-composer-spacer"></span>
+                <button type="submit" id="send-message" class="send-button" aria-label="发送消息"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                <button type="button" id="stop-assistant" class="send-button stop" data-action="assistant.stop" aria-label="停止助手" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section id="page-drawings" class="page drawings-page" aria-label="图纸">
+          <div class="drawings-content">
+            <div id="cad-page-error" class="cad-page-error" role="alert" hidden></div>
+
+            <div id="cad-library" class="cad-library" hidden>
+              <div class="cad-library-heading">
+                <div class="cad-library-title">
+                  <h2>本机文件</h2>
+                  <span id="cad-library-count"></span>
+                </div>
+                <div class="drawings-toolbar-actions">
+                    <button class="quiet-button" data-cad-action="scope">示波器比特流</button>
+                  <button class="icon-button" data-cad-action="refresh" aria-label="刷新图纸列表"><span data-icon="refresh" aria-hidden="true"></span></button>
+                  <button class="icon-button cad-import-icon" data-cad-action="import" aria-label="导入文件"><span data-icon="plus" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <div id="cad-library-list" class="cad-library-list"></div>
+            </div>
+
+            <div id="cad-empty" class="cad-empty" hidden>
+              <span class="cad-empty-mark" data-icon="drawings" aria-hidden="true"></span>
+              <h2>还没有文件</h2>
+                <button class="quiet-button" data-cad-action="scope">示波器比特流</button>
+              <p>图纸、三维模型、压缩包和文档</p>
+              <button class="primary-button" data-cad-action="import"><span data-icon="plus" aria-hidden="true"></span><span>导入文件</span></button>
+            </div>
+
+            <div id="document-viewer" class="document-viewer" hidden>
+              <div class="document-toolbar">
+                <button id="document-back" class="icon-button" data-document-action="back" aria-label="返回"><span data-icon="back" aria-hidden="true"></span></button>
+                <div class="document-title"><strong id="document-name"></strong><span id="document-meta"></span></div>
+                <button id="document-fit" class="icon-button" data-document-action="fit" aria-label="复位视图" hidden><span data-icon="fit" aria-hidden="true"></span></button>
+                <button id="document-fullscreen" class="icon-button" data-document-action="fullscreen" aria-label="全屏" hidden><span data-icon="fullscreen" aria-hidden="true"></span></button>
+                <button id="document-fullscreen-exit" class="icon-button document-fullscreen-exit" data-document-action="fullscreen" aria-label="退出全屏" hidden><span data-icon="compress" aria-hidden="true"></span></button>
+              </div>
+              <nav id="document-breadcrumbs" class="document-breadcrumbs" aria-label="压缩包路径" hidden></nav>
+              <div id="document-archive" class="document-archive" hidden><div id="document-entries" class="document-entries"></div></div>
+              <div id="document-surface" class="document-surface" aria-label="文件视图，可拖动和双指缩放" tabindex="0" hidden>
+                <div id="document-sizer" class="document-sizer"><div id="document-content" class="document-content">
+                  <img id="document-pdf-image" class="document-pdf-image" alt="PDF 当前页面" draggable="false" hidden>
+                  <div id="document-sheet-grid" class="document-sheet-grid" role="grid" aria-label="工作表" hidden></div>
+                </div></div>
+              </div>
+              <div id="document-status" class="document-status" role="status" hidden></div>
+              <div id="document-error" class="document-error" role="alert" hidden>
+                <strong>文件未能打开</strong><p id="document-error-copy"></p>
+                <button id="document-retry" class="secondary-button" data-document-action="retry">重试</button>
+              </div>
+              <div id="document-page-controls" class="document-bottom-controls" aria-label="PDF 页码" hidden>
+                <button id="document-page-previous" class="icon-button" data-document-action="previous" aria-label="上一页"><span data-icon="back" aria-hidden="true"></span></button>
+                <input id="document-page-input" class="document-page-input" type="number" inputmode="numeric" min="1" value="1" aria-label="当前页码">
+                <span id="document-page-count" class="document-page-count"></span>
+                <button id="document-page-next" class="icon-button document-page-next" data-document-action="next" aria-label="下一页"><span data-icon="back" aria-hidden="true"></span></button>
+              </div>
+              <div id="document-sheet-tabs" class="document-sheet-tabs" role="tablist" aria-label="工作表" hidden></div>
+              <details id="document-notice" class="document-notice" hidden><summary>部分内容无法预览</summary><div id="document-notice-copy"></div></details>
+            </div>
+
+            <div id="cad-viewer" class="cad-viewer" hidden>
+              <div class="cad-viewer-bar">
+                <button class="icon-button cad-back" data-cad-action="library" aria-label="返回图纸列表"><span data-icon="back" aria-hidden="true"></span></button>
+                <button class="cad-doc-button" data-cad-action="library" aria-label="切换图纸">
+                  <span class="cad-doc-copy"><strong id="cad-doc-name">图纸</strong><small id="cad-doc-meta"></small></span>
+                  <span class="cad-doc-chevron" data-icon="chevron" aria-hidden="true"></span>
+                </button>
+                <div id="cad-mode-switch" class="cad-mode-switch" data-cad-mode-switch role="group" aria-label="显示模式" hidden>
+                  <button type="button" data-cad-action="mode-2d" class="selected" aria-pressed="true">2D</button>
+                  <button type="button" data-cad-action="mode-3d" aria-pressed="false">3D</button>
+                </div>
+                <div class="cad-viewer-actions">
+                  <button id="cad-export-dxf" class="cad-export-button" data-cad-action="export-dxf" hidden>转为 DXF</button>
+                  <button id="cad-measure-toggle" class="icon-button" data-cad-action="measure" aria-label="测量距离" aria-pressed="false" title="测量距离" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21zM12 8l4 4M9 11l2 2M6 14l2 2"/></svg></button>
+                  <button id="cad-search-toggle" class="icon-button" data-cad-action="search" aria-label="搜索元件"><span data-icon="search" aria-hidden="true"></span></button>
+                  <button id="cad-layers-toggle" class="icon-button" data-cad-action="layers" aria-label="图层"><span data-icon="layers" aria-hidden="true"></span></button>
+                  <button id="cad-fullscreen-toggle" class="icon-button" data-cad-action="fullscreen" aria-label="全屏" title="全屏"><span data-icon="fullscreen" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p id="cad-export-status" class="cad-export-status" role="status" hidden></p>
+
+              <div id="cad-search" class="cad-search" hidden>
+                <label class="cad-search-field"><span data-icon="search" aria-hidden="true"></span><input id="cad-search-input" type="search" autocomplete="off" placeholder="搜索位号或型号" aria-label="搜索元件"></label>
+                <button class="quiet-button" data-cad-action="search-close">取消</button>
+              </div>
+              <div id="cad-search-results" class="cad-search-results" hidden></div>
+
+              <div id="cad-stage" class="cad-stage" tabindex="0" aria-label="图纸视图，可拖动和双指缩放">
+                <div id="cad-canvas" class="cad-canvas"><div id="cad-svg" class="cad-svg"></div></div>
+                <div id="cad-loading" class="cad-loading" hidden><span class="cad-spinner" aria-hidden="true"></span><p id="cad-loading-copy">正在打开图纸…</p></div>
+                <div id="cad-error" class="cad-error" hidden>
+                  <span class="cad-error-mark" data-icon="drawings" aria-hidden="true"></span>
+                  <h2 id="cad-error-title">图纸未能打开</h2>
+                  <p id="cad-error-copy"></p>
+                  <div class="cad-error-actions">
+                    <button class="secondary-button" data-cad-action="retry">重试</button>
+                    <button class="quiet-button" data-cad-action="library">返回列表</button>
+                  </div>
+                </div>
+                <div id="cad-measure-panel" class="cad-measure-panel" role="status" aria-live="polite" hidden><span id="cad-measure-result">点击图纸选择第一点</span><button type="button" data-cad-action="measure-clear">重新测量</button><button type="button" data-cad-action="measure-close">完成</button></div>
+                <div id="cad-stage-note" class="cad-stage-note" hidden></div>
+                <button id="cad-focus-status" class="cad-focus-status" data-cad-action="clear-layer-focus" aria-label="恢复全部图层亮度" hidden></button>
+                <div id="cad-hint" class="cad-hint">双指缩放 · 拖动平移</div>
+                <div id="cad-pcb-orientation" class="cad-pcb-orientation" role="group" aria-label="PCB 视图方向" hidden>
+                  <button id="cad-pcb-flip" type="button" data-cad-action="pcb-flip" aria-label="水平翻转" aria-pressed="false" title="水平翻转 PCB">水平翻转</button>
+                  <button id="cad-pcb-rotate" type="button" data-cad-action="pcb-rotate" aria-label="顺时针旋转 90°" title="顺时针旋转 90°">旋转 90°</button>
+                  <button id="cad-pcb-reset-orientation" type="button" data-cad-action="pcb-reset-orientation" aria-label="恢复默认方向" title="恢复默认方向" disabled>复位</button>
+                </div>
+                <div class="cad-zoom" aria-label="图纸范围">
+                  <button id="cad-fit" data-cad-action="fit" aria-label="适合板框" title="适合板框"><span data-icon="fit" aria-hidden="true"></span></button>
+                  <button id="cad-view-all" data-cad-action="view-all" aria-label="查看全部内容" title="查看全部内容" hidden><span data-icon="all" aria-hidden="true"></span></button>
+                </div>
+                <div id="cad-details" class="cad-details" hidden>
+                  <div class="cad-details-copy"><strong id="cad-details-name"></strong><span id="cad-details-comment"></span></div>
+                  <button class="icon-button" data-cad-action="details-close" aria-label="关闭元件详情"><span data-icon="close" aria-hidden="true"></span></button>
+                </div>
+              </div>
+
+              <div id="cad-3d-stage" class="cad-3d-stage" hidden aria-label="3D 图纸视图">
+                <div id="cad-3d-viewport" class="cad-3d-viewport"></div>
+                <div id="cad-3d-loading" class="cad-3d-status" hidden>
+                  <span class="cad-spinner" aria-hidden="true"></span>
+                  <p id="cad-3d-loading-copy">正在构建 3D…</p>
+                </div>
+                <div id="cad-3d-warning" class="cad-stage-note cad-3d-warning" hidden></div>
+                <div id="cad-3d-error" class="cad-error" hidden>
+                  <span class="cad-error-mark" data-icon="drawings" aria-hidden="true"></span>
+                  <h2>3D 视图不可用</h2>
+                  <p id="cad-3d-error-copy"></p>
+                  <div class="cad-error-actions">
+                    <button class="secondary-button" data-cad-action="retry-3d">重试</button>
+                    <button id="cad-3d-fallback" class="quiet-button" data-cad-action="mode-2d">切换到 2D</button>
+                  </div>
+                </div>
+                <div id="cad-3d-tools" class="cad-3d-tools" role="group" aria-label="3D 视图工具">
+                  <button data-cad-action="view-iso">等轴</button>
+                  <button data-cad-action="view-top">顶视</button>
+                  <button data-cad-action="view-bottom">底视</button>
+                  <button data-cad-action="view-front">前视</button>
+                  <button data-cad-action="view-fit" aria-label="复位视角" title="复位视角"><span data-icon="fit" aria-hidden="true"></span></button>
+                  <button id="cad-3d-component-models" type="button" data-cad-action="toggle-component-models" aria-label="显示 3D 元件模型" aria-pressed="true" title="隐藏 3D 元件模型" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/>
+                      <path class="cad-3d-component-models-slash" d="m4 4 16 16"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p id="cad-note" class="cad-note" hidden></p>
+            </div>
+          </div>
+
+          <div id="cad-fullscreen-actions" class="cad-fullscreen-actions" role="group" aria-label="全屏工具" hidden>
+            <div class="cad-mode-switch" data-cad-mode-switch role="group" aria-label="显示模式" hidden>
+              <button type="button" data-cad-action="mode-2d" class="selected" aria-pressed="true">2D</button>
+              <button type="button" data-cad-action="mode-3d" aria-pressed="false">3D</button>
+            </div>
+            <button id="cad-fullscreen-measure" class="icon-button" data-cad-action="measure" aria-label="测量距离" aria-pressed="false" title="测量距离" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21zM12 8l4 4M9 11l2 2M6 14l2 2"/></svg></button>
+            <button id="cad-fullscreen-search" class="icon-button" data-cad-action="search" aria-label="搜索元件"><span data-icon="search" aria-hidden="true"></span></button>
+            <button id="cad-fullscreen-layers" class="icon-button" data-cad-action="layers" aria-label="图层"><span data-icon="layers" aria-hidden="true"></span></button>
+            <button id="cad-fullscreen-exit" class="icon-button" data-cad-action="fullscreen" aria-label="退出全屏" title="退出全屏"><span data-icon="compress" aria-hidden="true"></span></button>
+          </div>
+        </section>
+
+        <section id="page-settings" class="page settings-page" aria-label="设置">
+          <div class="page-toolbar page-title-row">
+            <h1>设置</h1>
+            <span class="app-version" id="app-version">PowerTest</span>
+          </div>
+          <div class="settings-content">
+            <section class="settings-group">
+              <h2>台架服务</h2>
+              <form id="origin-form">
+                <label for="origin-input">服务地址</label>
+                <div class="origin-field">
+                  <input id="origin-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="http://192.0.2.1">
+                  <button type="submit" class="quiet-button">保存</button>
+                </div>
+              </form>
+              <button class="settings-row" data-action="settings.login">
+                <span class="settings-icon" data-icon="lock" aria-hidden="true"></span>
+                <span class="settings-copy">远程访问登录<small>公网访问时验证</small></span>
+                <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+              </button>
+            </section>
+
+            <section class="settings-group">
+              <h2>通知</h2>
+              <label class="settings-row switch-row">
+                <span class="settings-icon" data-icon="bell" aria-hidden="true"></span>
+                <span class="settings-copy">测试完成通知<small id="notification-caption">测试结束后接收系统通知</small></span>
+                <input id="notifications-toggle" type="checkbox" role="switch">
+                <i class="switch-control" aria-hidden="true"></i>
+              </label>
+              <button class="settings-row" data-action="settings.previewNotification">
+                <span class="settings-icon" data-icon="notification" aria-hidden="true"></span>
+                <span class="settings-copy">发送测试通知</span>
+                <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+              </button>
+              <button class="settings-row" data-action="settings.battery">
+                <span class="settings-icon" data-icon="battery" aria-hidden="true"></span>
+                <span class="settings-copy">后台运行设置</span>
+                <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+              </button>
+            </section>
+
+            <section class="settings-group">
+              <h2>应用</h2>
+              <button class="settings-row" data-action="app.update">
+                <span class="settings-icon" data-icon="download" aria-hidden="true"></span>
+                <span class="settings-copy">应用更新<small id="update-description">检查新版本</small></span>
+                <span id="update-version" class="settings-version"></span>
+                <span class="row-chevron" data-icon="chevron" aria-hidden="true"></span>
+              </button>
+              <div id="update-progress" class="update-progress" hidden><span></span></div>
+            </section>
+
+            <section class="settings-group" aria-labelledby="birthday-title">
+              <h2 id="birthday-title">电源生日歌</h2>
+              <div class="birthday-controls">
+                <div class="birthday-status">
+                  <span id="birthday-status" role="status">等待应用连接</span>
+                  <span id="birthday-count" aria-hidden="true" hidden></span>
+                </div>
+                <progress id="birthday-progress" max="25" value="0" aria-label="生日歌播放进度" hidden></progress>
+                <p id="birthday-message" aria-live="polite" hidden></p>
+                <button id="birthday-play" type="button" class="primary-button" disabled>
+                  <span data-icon="play" aria-hidden="true"></span><span>播放</span>
+                </button>
+                <button id="birthday-stop" type="button" class="stop-button" hidden>
+                  <span data-icon="stop" aria-hidden="true"></span><span>停止</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <div id="bench-controls" class="bench-controls" hidden>
+        <button id="start-test" class="primary-button" data-action="bench.start"><span data-icon="play" aria-hidden="true"></span><span>开始效率测试</span></button>
+        <button id="stop-test" class="stop-button" data-action="bench.stop" disabled><span data-icon="stop" aria-hidden="true"></span><span>停止</span></button>
+        <button id="bench-more" class="icon-button" aria-label="测试更多操作"><span data-icon="more" aria-hidden="true"></span></button>
+      </div>
+      <nav class="bottom-nav" aria-label="主导航"></nav>
+    </div>
+  </div>
+
+  <dialog id="more-menu" class="sheet">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2>台架操作</h2>
+    <button data-action="bench.backup"><span data-icon="archive" aria-hidden="true"></span>历史备份<span class="row-chevron" data-icon="chevron" aria-hidden="true"></span></button>
+    <button data-action="bench.export"><span data-icon="download" aria-hidden="true"></span>导出 XLSX<span class="row-chevron" data-icon="chevron" aria-hidden="true"></span></button>
+    <button data-action="assistant.report"><span data-icon="report" aria-hidden="true"></span>整机报告<span class="row-chevron" data-icon="chevron" aria-hidden="true"></span></button>
+    <button data-action="bench.recipe" data-only-test="freecombo"><span data-icon="flow" aria-hidden="true"></span>测试配方<span class="row-chevron" data-icon="chevron" aria-hidden="true"></span></button>
+    <button class="sheet-cancel" data-close-dialog>取消</button>
+  </dialog>
+
+  <dialog id="assistant-history" class="sheet chat-sidebar" aria-labelledby="assistant-history-title">
+    <div class="chat-sidebar-header">
+      <h2 id="assistant-history-title">会话</h2>
+      <button class="icon-button" data-close-dialog aria-label="关闭会话侧栏"><span data-icon="close" aria-hidden="true"></span></button>
+    </div>
+    <label class="chat-history-search"><span data-icon="search" aria-hidden="true"></span><input id="assistant-history-search" type="search" autocomplete="off" placeholder="搜索会话" aria-label="搜索会话"></label>
+    <button class="chat-history-new" data-action="assistant.new"><span data-icon="edit" aria-hidden="true"></span>新建会话</button>
+    <div id="assistant-history-list" class="chat-history-list"></div>
+    <div class="chat-drawer-footer">
+      <button data-page="bench"><span data-icon="bench" aria-hidden="true"></span>返回台架</button>
+      <button data-action="assistant.settings"><span data-icon="settings" aria-hidden="true"></span>模型与服务</button>
+    </div>
+  </dialog>
+
+  <dialog id="cad-layers" class="sheet cad-sheet" aria-labelledby="cad-layers-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="cad-sheet-heading">
+      <h2 id="cad-layers-title">图层</h2>
+      <button class="quiet-button" data-close-dialog>完成</button>
+    </div>
+    <div class="cad-layer-tools">
+      <strong>高亮单层</strong>
+      <button id="cad-layer-reset" class="quiet-button" data-cad-action="clear-layer-focus" disabled>恢复全部</button>
+    </div>
+    <p id="cad-layer-status" class="cad-layer-status">选择图层高亮，其它层自动变暗</p>
+    <div id="cad-layer-list" class="cad-layer-list"></div>
+  </dialog>
+
+  <dialog id="cad-remove-dialog" class="sheet cad-sheet" aria-labelledby="cad-remove-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 id="cad-remove-title">移除图纸？</h2>
+    <p id="cad-remove-copy" class="cad-sheet-copy">仅删除本机副本，不会影响原始文件。</p>
+    <button id="cad-remove-confirm" class="cad-danger-button" data-cad-action="remove-confirm">移除</button>
+    <button class="sheet-cancel" data-close-dialog>取消</button>
+  </dialog>
+
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="vendor/altium-parser.min.js" defer></script>
+  <script src="vendor/cfb.min.js" defer></script>
+  <script src="cad-cfb.js" defer></script>
+  <script src="cad-sch-writer.js" defer></script>
+  <script src="cad-pcb-writer.js" defer></script>
+  <script src="cad-edit-session.js" defer></script>
+  <script src="cad-core.js" defer></script>
+  <script src="cad-3d.js" defer></script>
+  <script src="sheet-shapes.js" defer></script>
+  <script src="sheet-charts.js" defer></script>
+  <script src="sheet-drawings.js" defer></script>
+  <script src="sheet-core.js" defer></script>
+  <script src="document-ui.js" defer></script>
+  <script src="cad-editor-ui.js" defer></script>
+  <script src="cad-ui.js" defer></script>
+  <script src="protection-test.js" defer></script>
+  <script src="energy-test.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

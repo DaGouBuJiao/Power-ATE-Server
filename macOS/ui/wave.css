@@ -1,0 +1,41 @@
+html:root{
+ --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+ --font-mono:"SF Mono",Menlo,monospace;
+ --radius-control:9px;--radius-card:13px;
+ --accent:#0a84ff
+}
+html:not(.waveform-fullscreen) #app{padding:0 14px 12px}
+html:not(.waveform-fullscreen) .scope-file-viewer .section-heading{display:none}
+#app .bscope{font-size:13px}
+#app .bscope .btn{cursor:default;border-radius:99px;height:28px;line-height:18px;font-weight:500;font-size:12.5px;padding:4px 12px}
+#app .bscope .btn.ch-btn{min-width:38px}
+#app .bscope .row{gap:9px;margin:7px 0}
+#app .bscope :is(.lbl,.note){font-size:12px;line-height:17px}
+#app .bscope :is(.sel,.num,.ro,.rng){height:27px;min-height:27px;padding-block:3px;font-size:12px}
+#app .bscope .note.inline{min-height:27px}
+#app .bscope .ch-tag{height:27px;font-size:13px}
+#app .bscope .control-field{gap:2px}
+#app .bscope .row.vctl{padding:7px 11px}
+#app .bscope .scope-wrap{margin-top:9px}
+html:not(.waveform-fullscreen) #app .bscope .scope-wrap canvas:not(.ov){height:var(--plot-height,calc(100vh - 226px));min-height:140px}
+html:not(.waveform-fullscreen) #app .bscope .axis-info{margin-top:8px;font-size:12px}
+html:not(.waveform-fullscreen) #app .bscope .scope-wrap canvas.ov{height:clamp(32px,7vh,64px);margin-top:8px}
+html:not(.waveform-fullscreen) #app .bscope .scope-channel-settings{display:block;max-height:clamp(72px,25vh,284px);overflow:auto}
+html:not(.waveform-fullscreen) #app .bscope .scope-channel-settings .row.vctl:first-child{margin-top:0}
+html:not(.waveform-fullscreen) #app .bscope .scope-channel-settings .row.vctl:last-child{margin-bottom:0}
+@media(max-width:770px){
+ html:not(.waveform-fullscreen) #app{padding-inline:9px}
+ #app .bscope .row{gap:6px}
+ #app .bscope .btn{padding-inline:9px}
+ html:not(.waveform-fullscreen) #app .bscope .scope-actions{flex-basis:auto}
+ #app .bscope .row.vctl{padding:6px 8px}
+ #app .bscope .rng{width:min(19vw,122px)}
+ #app .bscope .range-field{flex:0 1 auto}
+}
+@media(max-width:570px){
+ #app .bscope .row.vctl{gap:5px;padding:6px 7px}
+ #app .bscope .rng{width:16vw}
+ #app .bscope .sel{padding-inline:5px}
+ #app .bscope .note.inline{white-space:nowrap;font-size:11px}
+}
+html:not(.waveform-fullscreen) #app{display:flow-root}
